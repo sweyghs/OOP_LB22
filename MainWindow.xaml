@@ -1,0 +1,26 @@
+﻿<Window x:Class="SimpleTextEditor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Текстовий редактор" Height="450" Width="600">
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Open" Executed="Open_Executed" />
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed" />
+    </Window.CommandBindings>
+
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Command="ApplicationCommands.Open">Open</Button>
+            <Button Command="ApplicationCommands.Save">Save</Button>
+            <Separator />
+            <ToggleButton Command="EditingCommands.ToggleBold" Name="btnbold">B</ToggleButton>
+            <ToggleButton Command="EditingCommands.ToggleItalic" Name="btnitalic">I</ToggleButton>
+            <ToggleButton Command="EditingCommands.ToggleUnderline" Name="btnunderline">U</ToggleButton>
+            <Separator />
+            <ComboBox Name="cmbFontFamily" Width="120" SelectionChanged="cmbFontFamily_SelectionChanged" />
+            <ComboBox Name="cmbFontSize" Width="50" IsEditable="True" TextBoxBase.TextChanged="cmbFontSize_TextChanged" />
+        </ToolBar>
+
+        <RichTextBox Name="rtbEditor" SelectionChanged="rtbEditor_SelectionChanged" />
+    </DockPanel>
+</Window>
